@@ -1,0 +1,520 @@
+{
+  "nome": "Mapa padrao",
+  "descricao": "Grade 5x5; C3 e obstaculo. Custos no arco iguais ao custo do terreno de chegada. Arcos ortogonais bidirecionais, exceto passagem orientada A1 -> B2.",
+  "convencao_custo": "O custo e associado ao movimento e corresponde ao terreno da posicao de chegada.",
+  "origem_sugerida": "A1",
+  "destino_sugerido": "E5",
+  "vertices": [
+    {
+      "id": "A1",
+      "linha": 0,
+      "coluna": 0,
+      "terreno": "pedra"
+    },
+    {
+      "id": "A2",
+      "linha": 0,
+      "coluna": 1,
+      "terreno": "pedra"
+    },
+    {
+      "id": "A3",
+      "linha": 0,
+      "coluna": 2,
+      "terreno": "pedra"
+    },
+    {
+      "id": "A4",
+      "linha": 0,
+      "coluna": 3,
+      "terreno": "pedra"
+    },
+    {
+      "id": "A5",
+      "linha": 0,
+      "coluna": 4,
+      "terreno": "pedra"
+    },
+    {
+      "id": "B1",
+      "linha": 1,
+      "coluna": 0,
+      "terreno": "pedra"
+    },
+    {
+      "id": "B2",
+      "linha": 1,
+      "coluna": 1,
+      "terreno": "grama"
+    },
+    {
+      "id": "B3",
+      "linha": 1,
+      "coluna": 2,
+      "terreno": "terra"
+    },
+    {
+      "id": "B4",
+      "linha": 1,
+      "coluna": 3,
+      "terreno": "grama"
+    },
+    {
+      "id": "B5",
+      "linha": 1,
+      "coluna": 4,
+      "terreno": "pedra"
+    },
+    {
+      "id": "C1",
+      "linha": 2,
+      "coluna": 0,
+      "terreno": "pedra"
+    },
+    {
+      "id": "C2",
+      "linha": 2,
+      "coluna": 1,
+      "terreno": "terra"
+    },
+    {
+      "id": "C4",
+      "linha": 2,
+      "coluna": 3,
+      "terreno": "terra"
+    },
+    {
+      "id": "C5",
+      "linha": 2,
+      "coluna": 4,
+      "terreno": "pedra"
+    },
+    {
+      "id": "D1",
+      "linha": 3,
+      "coluna": 0,
+      "terreno": "pedra"
+    },
+    {
+      "id": "D2",
+      "linha": 3,
+      "coluna": 1,
+      "terreno": "grama"
+    },
+    {
+      "id": "D3",
+      "linha": 3,
+      "coluna": 2,
+      "terreno": "terra"
+    },
+    {
+      "id": "D4",
+      "linha": 3,
+      "coluna": 3,
+      "terreno": "grama"
+    },
+    {
+      "id": "D5",
+      "linha": 3,
+      "coluna": 4,
+      "terreno": "pedra"
+    },
+    {
+      "id": "E1",
+      "linha": 4,
+      "coluna": 0,
+      "terreno": "pedra"
+    },
+    {
+      "id": "E2",
+      "linha": 4,
+      "coluna": 1,
+      "terreno": "pedra"
+    },
+    {
+      "id": "E3",
+      "linha": 4,
+      "coluna": 2,
+      "terreno": "pedra"
+    },
+    {
+      "id": "E4",
+      "linha": 4,
+      "coluna": 3,
+      "terreno": "pedra"
+    },
+    {
+      "id": "E5",
+      "linha": 4,
+      "coluna": 4,
+      "terreno": "pedra"
+    }
+  ],
+  "arcos": [
+    {
+      "origem": "A1",
+      "destino": "B1",
+      "custo": 3
+    },
+    {
+      "origem": "A1",
+      "destino": "A2",
+      "custo": 3
+    },
+    {
+      "origem": "A2",
+      "destino": "B2",
+      "custo": 1
+    },
+    {
+      "origem": "A2",
+      "destino": "A3",
+      "custo": 3
+    },
+    {
+      "origem": "A2",
+      "destino": "A1",
+      "custo": 3
+    },
+    {
+      "origem": "A3",
+      "destino": "B3",
+      "custo": 2
+    },
+    {
+      "origem": "A3",
+      "destino": "A4",
+      "custo": 3
+    },
+    {
+      "origem": "A3",
+      "destino": "A2",
+      "custo": 3
+    },
+    {
+      "origem": "A4",
+      "destino": "B4",
+      "custo": 1
+    },
+    {
+      "origem": "A4",
+      "destino": "A5",
+      "custo": 3
+    },
+    {
+      "origem": "A4",
+      "destino": "A3",
+      "custo": 3
+    },
+    {
+      "origem": "A5",
+      "destino": "B5",
+      "custo": 3
+    },
+    {
+      "origem": "A5",
+      "destino": "A4",
+      "custo": 3
+    },
+    {
+      "origem": "B1",
+      "destino": "C1",
+      "custo": 3
+    },
+    {
+      "origem": "B1",
+      "destino": "A1",
+      "custo": 3
+    },
+    {
+      "origem": "B1",
+      "destino": "B2",
+      "custo": 1
+    },
+    {
+      "origem": "B2",
+      "destino": "C2",
+      "custo": 2
+    },
+    {
+      "origem": "B2",
+      "destino": "A2",
+      "custo": 3
+    },
+    {
+      "origem": "B2",
+      "destino": "B3",
+      "custo": 2
+    },
+    {
+      "origem": "B2",
+      "destino": "B1",
+      "custo": 3
+    },
+    {
+      "origem": "B3",
+      "destino": "A3",
+      "custo": 3
+    },
+    {
+      "origem": "B3",
+      "destino": "B4",
+      "custo": 1
+    },
+    {
+      "origem": "B3",
+      "destino": "B2",
+      "custo": 1
+    },
+    {
+      "origem": "B4",
+      "destino": "C4",
+      "custo": 2
+    },
+    {
+      "origem": "B4",
+      "destino": "A4",
+      "custo": 3
+    },
+    {
+      "origem": "B4",
+      "destino": "B5",
+      "custo": 3
+    },
+    {
+      "origem": "B4",
+      "destino": "B3",
+      "custo": 2
+    },
+    {
+      "origem": "B5",
+      "destino": "C5",
+      "custo": 3
+    },
+    {
+      "origem": "B5",
+      "destino": "A5",
+      "custo": 3
+    },
+    {
+      "origem": "B5",
+      "destino": "B4",
+      "custo": 1
+    },
+    {
+      "origem": "C1",
+      "destino": "D1",
+      "custo": 3
+    },
+    {
+      "origem": "C1",
+      "destino": "B1",
+      "custo": 3
+    },
+    {
+      "origem": "C1",
+      "destino": "C2",
+      "custo": 2
+    },
+    {
+      "origem": "C2",
+      "destino": "D2",
+      "custo": 1
+    },
+    {
+      "origem": "C2",
+      "destino": "B2",
+      "custo": 1
+    },
+    {
+      "origem": "C2",
+      "destino": "C1",
+      "custo": 3
+    },
+    {
+      "origem": "C4",
+      "destino": "D4",
+      "custo": 1
+    },
+    {
+      "origem": "C4",
+      "destino": "B4",
+      "custo": 1
+    },
+    {
+      "origem": "C4",
+      "destino": "C5",
+      "custo": 3
+    },
+    {
+      "origem": "C5",
+      "destino": "D5",
+      "custo": 3
+    },
+    {
+      "origem": "C5",
+      "destino": "B5",
+      "custo": 3
+    },
+    {
+      "origem": "C5",
+      "destino": "C4",
+      "custo": 2
+    },
+    {
+      "origem": "D1",
+      "destino": "E1",
+      "custo": 3
+    },
+    {
+      "origem": "D1",
+      "destino": "C1",
+      "custo": 3
+    },
+    {
+      "origem": "D1",
+      "destino": "D2",
+      "custo": 1
+    },
+    {
+      "origem": "D2",
+      "destino": "E2",
+      "custo": 3
+    },
+    {
+      "origem": "D2",
+      "destino": "C2",
+      "custo": 2
+    },
+    {
+      "origem": "D2",
+      "destino": "D3",
+      "custo": 2
+    },
+    {
+      "origem": "D2",
+      "destino": "D1",
+      "custo": 3
+    },
+    {
+      "origem": "D3",
+      "destino": "E3",
+      "custo": 3
+    },
+    {
+      "origem": "D3",
+      "destino": "D4",
+      "custo": 1
+    },
+    {
+      "origem": "D3",
+      "destino": "D2",
+      "custo": 1
+    },
+    {
+      "origem": "D4",
+      "destino": "E4",
+      "custo": 3
+    },
+    {
+      "origem": "D4",
+      "destino": "C4",
+      "custo": 2
+    },
+    {
+      "origem": "D4",
+      "destino": "D5",
+      "custo": 3
+    },
+    {
+      "origem": "D4",
+      "destino": "D3",
+      "custo": 2
+    },
+    {
+      "origem": "D5",
+      "destino": "E5",
+      "custo": 3
+    },
+    {
+      "origem": "D5",
+      "destino": "C5",
+      "custo": 3
+    },
+    {
+      "origem": "D5",
+      "destino": "D4",
+      "custo": 1
+    },
+    {
+      "origem": "E1",
+      "destino": "D1",
+      "custo": 3
+    },
+    {
+      "origem": "E1",
+      "destino": "E2",
+      "custo": 3
+    },
+    {
+      "origem": "E2",
+      "destino": "D2",
+      "custo": 1
+    },
+    {
+      "origem": "E2",
+      "destino": "E3",
+      "custo": 3
+    },
+    {
+      "origem": "E2",
+      "destino": "E1",
+      "custo": 3
+    },
+    {
+      "origem": "E3",
+      "destino": "D3",
+      "custo": 2
+    },
+    {
+      "origem": "E3",
+      "destino": "E4",
+      "custo": 3
+    },
+    {
+      "origem": "E3",
+      "destino": "E2",
+      "custo": 3
+    },
+    {
+      "origem": "E4",
+      "destino": "D4",
+      "custo": 1
+    },
+    {
+      "origem": "E4",
+      "destino": "E5",
+      "custo": 3
+    },
+    {
+      "origem": "E4",
+      "destino": "E3",
+      "custo": 3
+    },
+    {
+      "origem": "E5",
+      "destino": "D5",
+      "custo": 3
+    },
+    {
+      "origem": "E5",
+      "destino": "E4",
+      "custo": 3
+    },
+    {
+      "origem": "A1",
+      "destino": "B2",
+      "custo": 1
+    }
+  ]
+}
