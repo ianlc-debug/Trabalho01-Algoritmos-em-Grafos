@@ -13,3 +13,12 @@ def executar(grafo: Grafo, origem: str, destino: str) -> None:
         print(f"Custo minimo (Dijkstra): {custo:g}")
     else:
         print(f"Custo minimo: {'infinito' if distancias[destino] == inf else distancias[destino]}")
+        return
+    try:
+        from src.visualizacao import desenhar_caminho
+        desenhar_caminho(grafo, rota, "Dijkstra")
+    except ModuleNotFoundError as erro:
+        if erro.name in {"networkx", "matplotlib"}:
+            print("Para desenhar a rota, instale NetworkX e Matplotlib no Python usado para iniciar o programa.")
+        else:
+            raise

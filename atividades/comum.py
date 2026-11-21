@@ -10,7 +10,7 @@ def custo_rota(grafo: Grafo, rota: list[str]) -> float:
 
 def mostrar_rota(grafo: Grafo, rota: list[str] | None) -> None:
     if rota is None:
-        print("Nao existe rota entre esses pontos seguindo o sentido das passagens.")
+        print("Sem rota.")
         return
     print("Rota:", " -> ".join(rota))
     print(f"Movimentos: {len(rota) - 1}")

@@ -55,11 +55,14 @@ def mostrar_vertices(grafo: Grafo) -> None:
     print(", ".join(map(str, grafo.vertices)))
 
 
-def ler_vertice(grafo: Grafo, texto: str) -> str | None:
+def ler_vertice(grafo: Grafo, texto: str, padrao: str | None = None) -> str | None:
     while True:
-        valor = input(f"{texto}: ").strip()
+        sufixo = f" [{padrao}]" if padrao is not None else ""
+        valor = input(f"{texto}{sufixo}: ").strip()
         if valor == "0":
             return None
+        if not valor and padrao in grafo.vertices:
+            return padrao
         if valor in grafo.vertices:
             return valor
         print("Vértice inválido. Digite um dos vértices listados ou 0 para voltar.")
@@ -70,12 +73,16 @@ def selecionar_origem(grafo: Grafo) -> str | None:
     return ler_vertice(grafo, "Início (0 para voltar)")
 
 
-def selecionar_pontos(grafo: Grafo) -> tuple[str, str] | None:
+def selecionar_pontos(
+    grafo: Grafo,
+    inicio_padrao: str | None = None,
+    fim_padrao: str | None = None,
+) -> tuple[str, str] | None:
     mostrar_vertices(grafo)
-    inicio = ler_vertice(grafo, "Início (0 para voltar)")
+    inicio = ler_vertice(grafo, "Início (0 para voltar)", inicio_padrao)
     if inicio is None:
         return None
-    fim = ler_vertice(grafo, "Fim (0 para voltar)")
+    fim = ler_vertice(grafo, "Fim (0 para voltar)", fim_padrao)
     if fim is None:
         return None
     return inicio, fim
@@ -249,13 +256,24 @@ def menu_experimentos() -> None:
             origem = selecionar_origem(grafo)
             if origem is None:
                 continue
-            primeiro = ler_inteiro("Primeiro orcamento", 2)
-            if primeiro is None:
+            orcamentos = []
+            cancelado = False
+            for titulo, padrao in (("Primeiro", 2), ("Segundo", 4), ("Terceiro", 6)):
+                while True:
+                    orcamento = ler_inteiro(f"{titulo} orcamento", padrao)
+                    if orcamento is None:
+                        cancelado = True
+                        break
+                    if orcamento in orcamentos:
+                        print("Escolha um orcamento diferente dos anteriores.")
+                        continue
+                    orcamentos.append(orcamento)
+                    break
+                if cancelado:
+                    break
+            if cancelado:
                 continue
-            segundo = ler_inteiro("Segundo orcamento", 6)
-            if segundo is None:
-                continue
-            modulo.executar(grafo, origem, primeiro, segundo)
+            modulo.executar(grafo, origem, orcamentos)
         else:
             mapa_padrao = Grafo.de_json(MAPAS["1"][1])
             mapa_bloqueado = Grafo.de_json(MAPAS["2"][1])

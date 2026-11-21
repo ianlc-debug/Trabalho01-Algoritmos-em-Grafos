@@ -10,3 +10,13 @@ def executar(grafo: Grafo, origem: str, destino: str) -> None:
     rota = caminho_dfs(grafo, origem, destino)
     print(f"Destino {destino}: {'alcancavel' if rota is not None else 'inalcancavel'}")
     mostrar_rota(grafo, rota)
+    if rota is None:
+        return
+    try:
+        from src.visualizacao import desenhar_caminho
+        desenhar_caminho(grafo, rota, "DFS")
+    except ModuleNotFoundError as erro:
+        if erro.name in {"networkx", "matplotlib"}:
+            print("Para desenhar a rota, instale NetworkX e Matplotlib no Python usado para iniciar o programa.")
+        else:
+            raise
