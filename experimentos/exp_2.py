@@ -1,21 +1,18 @@
-"""Compara o alcance para tres orcamentos distintos de movimentos."""
+"""Compara o alcance para tres orcamentos distintos de custo total."""
 from src.grafo import Grafo
-from src.algoritmos.bfs import bfs
+from src.algoritmos.dijkstra import dijkstra
 
+ORCAMENTOS = [2, 4, 6]
 
-def executar(grafo: Grafo, origem: str, orcamentos: list[int]) -> None:
-    if len(orcamentos) != 3 or len(set(orcamentos)) != 3:
-        raise ValueError("Informe exatamente tres orcamentos distintos.")
-    if any(isinstance(valor, bool) or not isinstance(valor, int) or valor < 0 for valor in orcamentos):
-        raise ValueError("Os orcamentos devem ser inteiros nao negativos.")
-
-    predecessores, distancias = bfs(grafo, origem)
+def executar(grafo: Grafo, origem: str) -> None:
+    orcamentos = ORCAMENTOS
+    predecessores, custos_minimos = dijkstra(grafo, origem)
     anteriores: set[str] = set()
-    print(f"Alcance a partir de {origem}, no mesmo mapa, por numero de movimentos:")
+    print(f"Alcance a partir de {origem}, no mesmo mapa, por custo total:")
     for orcamento in sorted(orcamentos):
         alcancaveis = {
-            vertice for vertice, distancia in distancias.items()
-            if distancia <= orcamento
+            vertice for vertice, custo in custos_minimos.items()
+            if custo <= orcamento
         }
         novas = sorted(alcancaveis - anteriores, key=str)
         print(f"\nOrcamento {orcamento}: {len(alcancaveis)} posicoes alcancaveis")
@@ -26,7 +23,7 @@ def executar(grafo: Grafo, origem: str, orcamentos: list[int]) -> None:
 
     try:
         from src.visualizacao import desenhar_alcance_orcamentos
-        desenhar_alcance_orcamentos(grafo, origem, sorted(orcamentos), predecessores, distancias)
+        desenhar_alcance_orcamentos(grafo, origem, sorted(orcamentos), predecessores, custos_minimos)
     except ModuleNotFoundError as erro:
         if erro.name in {"networkx", "matplotlib"}:
             print("Para exibir os alcances, instale NetworkX e Matplotlib no Python usado para iniciar o programa.")

@@ -337,11 +337,11 @@ def desenhar_comparacao_caminhos(
 def desenhar_alcance_orcamentos(
     grafo: Grafo,
     origem: str,
-    orcamentos: list[int],
+    orcamentos: list[int | float],
     predecessores: dict[str, str | None],
     distancias: dict[str, int | float],
 ) -> None:
-    """Mostra lado a lado as posicoes alcancaveis em cada orcamento de movimentos."""
+    """Mostra lado a lado as posicoes alcancaveis por custo total."""
     valores = sorted(orcamentos)
     if not valores or origem not in grafo.vertices:
         raise ValueError("Informe orcamentos e uma origem existente.")
@@ -349,7 +349,7 @@ def desenhar_alcance_orcamentos(
     figura, grade_eixos = plt.subplots(
         1, len(valores), figsize=(6.5 * len(valores), 7), squeeze=False,
     )
-    figura.suptitle("Alcance por orcamento de movimentos", fontsize=17, fontweight="bold")
+    figura.suptitle("Alcance por orcamento de custo total", fontsize=17, fontweight="bold")
 
     linhas_mapa = [a["linha"] for a in grafo.vertices.values() if "linha" in a]
     colunas_mapa = [a["coluna"] for a in grafo.vertices.values() if "coluna" in a]
@@ -366,7 +366,7 @@ def desenhar_alcance_orcamentos(
     ]
     legenda.extend([
         Line2D([0], [0], color=COR_ARCO, marker=">", linewidth=2,
-               label="Ligacao da arvore BFS"),
+               label="Ligacao da arvore de custos minimos"),
         Line2D([0], [0], marker="o", color="white", markerfacecolor="#c5d0dc",
                markeredgecolor=COR_MAO_UNICA, markeredgewidth=2, label="Origem"),
     ])
@@ -404,7 +404,7 @@ def desenhar_alcance_orcamentos(
             edgecolors=bordas, linewidths=2, ax=eixo,
         )
         rotulos = {
-            vertice: f"{vertice}\n{distancias[vertice]} passo(s)"
+            vertice: f"{vertice}\ncusto {distancias[vertice]:g}"
             for vertice in rede.nodes
         }
         nx.draw_networkx_labels(

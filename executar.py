@@ -18,11 +18,11 @@ ATIVIDADES = {
     "1": ("A - Exploracao e alcancabilidade", atv_A),
     "2": ("B - Menor numero de movimentos (BFS)", atv_B),
     "3": ("C - Menor custo total (Dijkstra)", atv_C),
-    "4": ("D - Alcance com orcamento de movimentos", atv_D),
+    "4": ("D - Alcance com orcamento de custo total", atv_D),
 }
 EXPERIMENTOS = {
     "1": ("1 - DFS, BFS, Dijkstra e destino inalcançavel", exp_1),
-    "2": ("2 - Alcance com dois orcamentos", exp_2),
+    "2": ("2 - Alcance com tres orcamentos de custo", exp_2),
     "3": ("3 - Bloqueio e liberacao de passagens", exp_3),
 }
 
@@ -224,7 +224,7 @@ def menu_atividades() -> None:
             origem = selecionar_origem(grafo)
             if origem is None:
                 continue
-            orcamento = ler_inteiro("Orcamento de movimentos", 4)
+            orcamento = ler_inteiro("Orcamento de custo total")
             if orcamento is None:
                 continue
             modulo.executar(grafo, origem, orcamento)
@@ -252,28 +252,9 @@ def menu_experimentos() -> None:
             if selecionado is None:
                 continue
             nome, grafo = selecionado
-            print(f"Experimento no {nome}.")
-            origem = selecionar_origem(grafo)
-            if origem is None:
-                continue
-            orcamentos = []
-            cancelado = False
-            for titulo, padrao in (("Primeiro", 2), ("Segundo", 4), ("Terceiro", 6)):
-                while True:
-                    orcamento = ler_inteiro(f"{titulo} orcamento", padrao)
-                    if orcamento is None:
-                        cancelado = True
-                        break
-                    if orcamento in orcamentos:
-                        print("Escolha um orcamento diferente dos anteriores.")
-                        continue
-                    orcamentos.append(orcamento)
-                    break
-                if cancelado:
-                    break
-            if cancelado:
-                continue
-            modulo.executar(grafo, origem, orcamentos)
+            origem = next(iter(grafo.vertices))
+            print(f"Experimento no {nome}; origem {origem}; orcamentos de custo: 2, 4 e 6.")
+            modulo.executar(grafo, origem)
         else:
             mapa_padrao = Grafo.de_json(MAPAS["1"][1])
             mapa_bloqueado = Grafo.de_json(MAPAS["2"][1])
